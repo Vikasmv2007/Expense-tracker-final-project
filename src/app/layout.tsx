@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/manrope";
 import "./globals.css";
-import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider } from "@/contexts/AuthContext";
 
 export const metadata: Metadata = {
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   keywords: ["expense tracker", "finance", "budget", "analytics", "Next.js", "TypeScript"],
   authors: [{ name: "Smart Expense Tracker" }],
   icons: {
-    icon: "/favicon.ico",
+    icon: "/icon.svg",
   },
   openGraph: {
     title: "Smart Expense Tracker",
@@ -35,7 +35,6 @@ export default function RootLayout({
       >
         <AuthProvider>
           {children}
-          <Toaster />
         </AuthProvider>
       </body>
     </html>
