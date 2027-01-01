@@ -1,3 +1,10 @@
+> **Hackathon review branch**  
+> The main branch contained configuration and documentation only. This branch restores the Next.js interface from Vikasmv2007/Expense-tracker at 378ae1d, which shared the same README and package files. The original specifications follow below.
+>
+> Run `npm ci`, `npm run check`, `npm run build` and `npm start`. With Python Playwright and Chromium installed, run `python tests/review.py http://localhost:3000` for an end-to-end check.
+>
+> Use test details. Profiles use the email as a local identifier. Profile contents and expenses are encrypted with a password-derived key in browser storage. Refresh locks the profile. Clearing site data removes it. No recovery, cloud sync, bank integration or payment processing is enabled. CSV downloads are unencrypted.
+
 # Smart Expense Tracker
 
 A modern, feature-rich expense tracking application built with Next.js 15, TypeScript, and Tailwind CSS. This application allows users to record, categorize, and analyze their daily expenses with intelligent insights and beautiful visualizations.
