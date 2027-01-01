@@ -1,22 +1,39 @@
 # Smart Expense Tracker
 
-[Open the live app](https://vikas-expense-final.vercel.app)
+**[Launch the live demo ↗](https://vikas-expense-final.vercel.app/)** · [Mobile preview](docs/mobile.png) · [Run locally](#run-locally)
 
-Plan spending, track income and see which categories drive your monthly expenses. Explore the built-in demo or choose **Create profile** to start with an empty INR ledger.
+Smart Expense Tracker is a personal finance dashboard built for a hackathon. Track what you earn, see where it goes, and plan next month’s spending from your phone or desktop.
 
-## Using the tracker
+[![Demo dashboard showing six months of income and expenses, spending by category and recent transactions](docs/dashboard.png)](https://vikas-expense-final.vercel.app/)
 
-- **Overview** compares six months of income and expenses. Select a bar to change months or a category to open matching transactions. The month label returns to today.
-- **Transactions** supports manual income and expenses, custom categories, payment labels, search, filters, edits and deletion. Select a row to edit it.
-- **Budgets** compares monthly category limits with recorded expenses. Match the category spelling exactly. Changes to limits apply across months.
-- **Goals** tracks manually entered savings against targets. Update the saved amount separately to avoid double counting.
-- **Bills** repeats reminders monthly. Marking a bill paid records a Bank expense on its due date. Short months use the last available day. Delete that transaction to undo the payment record. The app never initiates payments.
+## Try it in one minute
 
-## Data and privacy
+1. Open the demo. It includes six months of sample transactions and requires no account.
+2. Select **Shopping** in the category list to see the purchases behind that total.
+3. Add a ₹1,000 shopping expense. Open **Budgets** to see how it affects the monthly limit.
+4. Refresh to reset the demo, or select **Create profile** to start your own empty INR ledger.
 
-Demo changes disappear on refresh. Personal profiles stay in the current browser on this origin. The email serves as a local identifier and appears in the storage key. The profile uses Web Crypto AES-GCM with a PBKDF2-derived key. Reloading locks the profile. There is no cloud backup, password recovery, automatic bank sync or cross-device login. Clearing site data removes the records. Older USD profiles keep USD.
+## Features
 
-**Export CSV** downloads the current filtered month as plain text. Keep exports private. CSV covers transactions only. Import uses positive amounts in the profile currency. Rows with existing IDs are skipped. Rows without IDs are checked against transaction details. Review duplicates before importing repeated purchases.
+| View | What you can do |
+| --- | --- |
+| Overview | Compare six months of income and spending. Select a bar to explore a month or the month label to return to today. |
+| Transactions | Add, edit and delete entries. Search notes and filter by category, payment method or transaction type. |
+| Budgets | Set recurring monthly limits and spot overspending. Use the exact category name from your transactions. |
+| Goals | Track savings against a target. Updating a goal leaves the cash flow calculation unchanged. |
+| Bills | Track monthly due dates. **Mark paid** adds a Bank expense on the due date. Delete the entry to undo it. |
+
+## How profiles work
+
+**Your records stay in this browser.** The app stores each profile locally using AES-GCM encryption and a key derived from your password with PBKDF2. Your email is visible in the local storage key. Refreshing the page locks your profile.
+
+Clearing site data removes your records. There is no password recovery, cloud backup or cross-device sync. Payment methods are labels. The app never connects to a bank or sends money.
+
+## Import and export
+
+In **Transactions**, choose **Export CSV** to download the filtered transactions for the selected month. Exports are plain text and exclude budgets, goals and bills. Keep them private.
+
+Choose **Import** and select a CSV file up to 1 MB. Use positive amounts in your profile currency. The importer skips existing IDs and compares transaction details for rows without IDs. Review the counts before confirming.
 
 ```csv
 Date,Category,Amount,Notes,Type,Payment
@@ -24,11 +41,34 @@ Date,Category,Amount,Notes,Type,Payment
 2026-03-02,Salary,45000,March,Income,Bank
 ```
 
-## Development
+## Run locally
 
-Use Node.js 22 and npm. Run `npm ci` followed by `npm run dev`. For production run `npm run check`, `npm run build`, then `npm start`. No environment variables are required.
+Use Node.js 22 and npm. No API keys or database setup are required.
 
-The browser suite requires Python Playwright and Chromium at /usr/bin/chromium. Run `python tests/review.py http://localhost:3000` against a running build.
+```bash
+git clone https://github.com/Vikasmv2007/Expense-tracker-final-project.git
+cd Expense-tracker-final-project
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). For a production build, stop the development server and run the following commands.
+
+```bash
+npm run check
+npm run build
+npm start
+```
+
+## Implementation and testing
+
+The [Next.js dashboard](src/app/page.tsx) uses React and TypeScript. The [ledger](src/lib/ledger.ts) handles transaction totals and CSV processing with Papa Parse. The [profile provider](src/contexts/AuthContext.tsx) handles encryption through the Web Crypto API. Vercel hosts the public deployment.
+
+The [browser tests](tests/review.py) cover desktop and mobile layouts, profile persistence, transaction edits, budgets, goals, bill payments and CSV round trips. With Python Playwright installed and Chromium available at `/usr/bin/chromium`, run this in a second terminal.
+
+```bash
+python tests/review.py http://localhost:3000
+```
 
 ## Product research
 
@@ -39,3 +79,5 @@ The browser suite requires Python Playwright and Chromium at /usr/bin/chromium. 
 | [Monarch](https://www.monarch.com/) | Connect cash flow and category charts to a searchable ledger. |
 | [Rocket Money](https://www.rocketmoney.com/) | Surface recurring subscriptions and overdue bills for review. |
 | [Actual Budget](https://actualbudget.org/docs/transactions/importing/) | Preview counts and check duplicates before importing CSV files. |
+
+Built by [Vikas M.V](https://github.com/Vikasmv2007).
